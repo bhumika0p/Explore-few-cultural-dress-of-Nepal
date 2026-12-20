@@ -1,0 +1,506 @@
+/* ================= GENERAL STYLING ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff5f8;
+    color: #444;
+}
+
+
+/* ================= NAVIGATION BAR ================= */
+
+header {
+    background: #ffe0eb;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px #e7b7c7;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #c2185b;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #7b2449;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e91e63;
+}
+
+.cart {
+    color: #c2185b;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+    min-height: 650px;
+
+    /* default photo (first one shown) */
+    background:
+        linear-gradient(
+            rgba(70, 15, 40, 0.40),
+            rgba(70, 15, 40, 0.40)
+        ),
+        url('guniyocholo.webp');
+
+    background-size: cover;
+    background-position: center 60%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+
+    /* OPTIONAL: move text to the right so it doesn't cover the face.
+       Uncomment the two lines below. */
+    /* justify-content: flex-end; */
+    /* padding-right: 8%; */
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* ================= HERO SLIDESHOW ================= */
+/* Starts with gurungdress.webp, then hero.jpg, and repeats.
+   To use only one photo, delete this whole section. */
+
+.hero {
+    animation: heroSlide 12s infinite;
+}
+
+@keyframes heroSlide {
+    0%, 45% {
+        background-image:
+            linear-gradient(rgba(70, 15, 40, 0.40), rgba(70, 15, 40, 0.40)),
+            url('gurungdress.webp');
+    }
+    50%, 95% {
+        background-image:
+            linear-gradient(rgba(70, 15, 40, 0.40), rgba(70, 15, 40, 0.40)),
+            url('hero.jpg');
+    }
+    100% {
+        background-image:
+            linear-gradient(rgba(70, 15, 40, 0.40), rgba(70, 15, 40, 0.40)),
+            url('gurungdress.webp');
+    }
+}
+
+
+/* ================= BUTTONS ================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #e91e63;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ad1457;
+    transform: scale(1.04);
+}
+
+
+/* ================= COMMON SECTIONS ================= */
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 35px;
+    color: #c2185b;
+    margin-bottom: 20px;
+}
+
+.description,
+.about-text,
+.subtitle {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.9;
+    color: #666;
+}
+
+
+/* ================= ABOUT SECTION ================= */
+
+.about {
+    background: white;
+}
+
+
+/* ================= COLLECTION SECTION ================= */
+
+.filter-buttons {
+    margin: 30px 0;
+}
+
+.filter-buttons button {
+    padding: 10px 22px;
+    margin: 6px;
+    border: 1px solid #e91e63;
+    border-radius: 25px;
+    background: white;
+    color: #c2185b;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-buttons button:hover,
+.filter-buttons button.active {
+    background: #e91e63;
+    color: white;
+}
+
+
+/* ================= PRODUCT GRID ================= */
+
+.collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+
+/* ================= PRODUCT CARDS ================= */
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(180, 80, 120, 0.15);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(180, 80, 120, 0.25);
+}
+
+.card img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #fff0f5;
+    padding: 10px;
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #c2185b;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.card h4 {
+    color: #7b2449;
+    margin: 14px 0 6px;
+    font-size: 16px;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.price {
+    color: #e91e63;
+    font-weight: bold;
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+
+/* ================= CULTURE SECTION ================= */
+
+.culture-section,
+.culture {
+    background: #ffe4ed;
+}
+
+.culture-box,
+.culture-content {
+    background: white;
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(180, 80, 120, 0.12);
+}
+
+.culture-box h3,
+.culture-content h3 {
+    color: #c2185b;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.culture-box p,
+.culture-content p {
+    line-height: 1.9;
+    color: #666;
+}
+
+
+/* ================= FEATURES SECTION ================= */
+
+.features {
+    background: #fff5f8;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.feature {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(180, 80, 120, 0.12);
+}
+
+.feature span,
+.feature .icon {
+    font-size: 40px;
+}
+
+.feature h3 {
+    color: #c2185b;
+    margin: 15px 0;
+}
+
+.feature p {
+    line-height: 1.7;
+    color: #666;
+}
+
+
+/* ================= CONTACT SECTION ================= */
+
+.contact {
+    background: white;
+}
+
+.contact p {
+    margin: 15px 0;
+    color: #555;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #c2185b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+
+/* ================= CULTURAL POPUP ================= */
+
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.popup-content {
+    background: #fff5f8;
+    margin: 30px auto;
+    padding: 35px;
+    width: 90%;
+    max-width: 650px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    animation: popupAnimation 0.3s ease;
+}
+
+@keyframes popupAnimation {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-content h2 {
+    color: #c2185b;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.popup-content h3 {
+    color: #c2185b;
+    margin: 20px 0 10px;
+}
+
+.popup-content p {
+    line-height: 1.9;
+    color: #555;
+}
+
+.popup-content img {
+    width: 100%;
+    max-width: 350px;
+    height: 320px;
+    object-fit: contain;
+    background: #fff0f5;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 35px;
+    color: #c2185b;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: red;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 7px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 520px;
+        justify-content: center;
+        padding-right: 30px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .heading {
+        font-size: 28px;
+    }
+
+    .popup-content {
+        padding: 25px 18px;
+    }
+
+    .card img {
+        height: 280px;
+    }
+}
